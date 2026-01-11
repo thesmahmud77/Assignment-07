@@ -1,11 +1,15 @@
 import { Suspense } from "react";
 import "./App.css";
 import Tickets from "./Components/TicketsAll/Tickets";
+import InProgress from "./Components/Inprogress/InProgress";
 
 function App() {
   const ticketPromise = fetch("./public/Tickets.json").then((res) =>
     res.json()
   );
+
+  const [Progress, setProgress] = useState([]);
+  console.log(setProgress);
   return (
     <div className="bg-[#F5F5F5]">
       <div className="flex items-center gap-10 m-10">
@@ -19,8 +23,15 @@ function App() {
         </div>
       </div>
 
+      <Suspense>
+        <InProgress></InProgress>
+      </Suspense>
       <Suspense fallback={<h2>Loading tickets...</h2>}>
-        <Tickets ticketPromise={ticketPromise}></Tickets>
+        <Tickets
+          Progress={Progress}
+          setProgress={setProgress}
+          ticketPromise={ticketPromise}
+        ></Tickets>
       </Suspense>
     </div>
   );

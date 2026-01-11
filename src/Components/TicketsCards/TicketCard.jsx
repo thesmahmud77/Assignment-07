@@ -1,8 +1,14 @@
 import React from "react";
 
-const TicketCard = ({ ticket }) => {
+const TicketCard = ({ ticket, Progress, setProgress }) => {
+  const SelectedTicket = (ticketData) => {
+    setProgress(...Progress, ticketData);
+  };
   return (
-    <div className="p-3 bg-white rounded-sm">
+    <div
+      onClick={() => SelectedTicket(ticket)}
+      className="p-3 bg-white rounded-sm"
+    >
       <div className="flex  justify-between items-center">
         <h3 className="font-bold flex">{ticket.title}</h3>
         <button className="bg-[#B9F8CF] py-1 px-5 rounded-2xl font-bold text-[#0B5E06]">
