@@ -1,38 +1,40 @@
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import "./App.css";
-import Tickets from "./Components/TicketsAll/Tickets";
+import TicketAll from "./Components/TicketsAll/TicketAll";
 import InProgress from "./Components/Inprogress/InProgress";
+import NavBar from "./NavBar/NavBar";
+import HeroBtn from "./Components/HeroButton/HeroBtn";
 
 function App() {
   const ticketPromise = fetch("./public/Tickets.json").then((res) =>
     res.json()
   );
 
-  const [Progress, setProgress] = useState([]);
-  console.log(setProgress);
+  const [Progress, SetProgress] = useState([]);
+  console.log(Progress);
   return (
     <div className="bg-[#F5F5F5]">
-      <div className="flex items-center gap-10 m-10">
-        <div className="flex flex-col items-center justify-center bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white px-6 py-10 rounded-md font-medium w-1/2">
-          <p>In-Progress</p>
-          <h1 className="font-bold text-4xl">0</h1>
+      <div className="navbar">
+        <NavBar></NavBar>
+      </div>
+      <div className="heroBtn">
+        <HeroBtn SetProgress={SetProgress} Progress={Progress}></HeroBtn>
+      </div>
+      <div className="AllCardContent flex justify-between flex  justify-between">
+        <div className="CardContent mt-12 w-3/4">
+          <Suspense fallback={<h1>Tickets Loading....</h1>}>
+            <TicketAll
+              ticketPromise={ticketPromise}
+              Progress={Progress}
+              SetProgress={SetProgress}
+            ></TicketAll>
+          </Suspense>
         </div>
-        <div className="flex flex-col items-center justify-center bg-gradient-to-r from-[#22c55e] to-[#10b981] text-white px-6 py-10 rounded-md font-medium w-1/2">
-          <p>Resolved</p>
-          <h1 className="font-bold text-4xl">0</h1>
+        <div className="sideMenu w-1/4 mt-12">
+          <h1 className="text-2xl font-bold text-left">Task Status</h1>
+          <InProgress Progress={Progress}></InProgress>
         </div>
       </div>
-
-      <Suspense>
-        <InProgress></InProgress>
-      </Suspense>
-      <Suspense fallback={<h2>Loading tickets...</h2>}>
-        <Tickets
-          Progress={Progress}
-          setProgress={setProgress}
-          ticketPromise={ticketPromise}
-        ></Tickets>
-      </Suspense>
     </div>
   );
 }
