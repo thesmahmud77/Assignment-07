@@ -1,12 +1,16 @@
 import React from "react";
 import TaskCard from "../TaskCards/TaskCard";
 
-const InProgress = ({ Progress }) => {
+const InProgress = ({ Progress, Resolve, SetResolve }) => {
   return (
-    <div className=" p-5 h-auto text-[#363b3f] ">
+    <div className=" h-full text-[#363b3f] w-full">
       <div className="my-5">
         {Progress.map((taskCard) => (
-          <TaskCard taskCard={taskCard}></TaskCard>
+          <TaskCard
+            taskCard={taskCard}
+            Resolve={Resolve}
+            SetResolve={SetResolve}
+          ></TaskCard>
         ))}
       </div>
     </div>
