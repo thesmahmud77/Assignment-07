@@ -5,16 +5,15 @@ import InProgress from "./Components/Inprogress/InProgress";
 import NavBar from "./NavBar/NavBar";
 import HeroBtn from "./Components/HeroButton/HeroBtn";
 import ResolveTask from "./Components/Resolve/ResolveTask";
+import { ToastContainer, toast } from "react-toastify";
 
-const ticketPromise = fetch("./public/Tickets.json").then((res) => res.json());
+const ticketPromise = fetch("./Tickets.json").then((res) => res.json());
 
 function App() {
   const [Progress, SetProgress] = useState([]);
   const inProgressBtn = Progress.length;
 
-  const removeProCard = (PPP) => {
-    console.log(PPP);
-  };
+  const [isSelected, setisSelected] = useState(false);
 
   const [Resolve, SetResolve] = useState([]);
   console.log(Resolve);
@@ -48,6 +47,8 @@ function App() {
               Progress={Progress}
               Resolve={Resolve}
               SetResolve={SetResolve}
+              isSelected={isSelected}
+              setisSelected={setisSelected}
             ></InProgress>
           </div>
           <div className="resolveTask">
@@ -56,6 +57,7 @@ function App() {
           </div>
         </div>
       </div>
+      <ToastContainer />
     </div>
   );
 }

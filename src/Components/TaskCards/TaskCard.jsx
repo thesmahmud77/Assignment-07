@@ -1,6 +1,6 @@
 import React from "react";
 
-const TaskCard = ({ taskCard, Resolve, SetResolve, removeProCard }) => {
+const TaskCard = ({ taskCard, Resolve, SetResolve }) => {
   const ClickResolveBtn = (resolvBtn) => {
     SetResolve([...Resolve, resolvBtn]);
   };

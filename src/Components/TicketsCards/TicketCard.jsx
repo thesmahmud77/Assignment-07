@@ -1,10 +1,12 @@
 import React from "react";
+import { toast } from "react-toastify";
 
 const TicketCard = ({ cardTicket, Progress, SetProgress }) => {
   // console.log(cardTicket);
   const Progresshandle = (cardData) => {
     // console.log(cardData);
     SetProgress([...Progress, cardData]);
+    toast("Card Add in Task Status");
   };
   return (
     <div
